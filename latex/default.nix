@@ -79,6 +79,7 @@ pkgs.mkShellNoCC {
 
     typst
     tinymist
+    typstyle
     prince-213-nix-packages.packages.${system}.kodama
   ];
   shellHook = ''
