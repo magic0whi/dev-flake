@@ -1,13 +1,14 @@
 {
   description = "My Nix flake managed develop environment";
   inputs = {
-    # Align with my nixos-config
-    nixpkgs.url = "github:magic0whi/nixpkgs/nixos-unstable";
+    # Shared inputs. The names are resolved from meta-flake by `just up`/`just upp`
+    # (`nix flake update --inputs-from ...`), not by a pinned URL here.
+    nixpkgs.url = "nixpkgs";
+    flake-parts.url = "flake-parts";
     treefmt-nix = {
-      url = "github:numtide/treefmt-nix/0d6d739a833ba9a9c93034862e4a7b061a062a1c";
+      url = "treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    flake-parts.url = "github:hercules-ci/flake-parts/ea2630b7470978622c7689a1ff75d2b389175399";
     # devenv.url = "github:cachix/devenv/21d68a204558895af93ad82014f8fa83f9c9a51e";
     prince-213-nix-packages.url = "github:Prince213/nix-packages";
   };
