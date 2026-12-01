@@ -10,7 +10,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # devenv.url = "github:cachix/devenv/21d68a204558895af93ad82014f8fa83f9c9a51e";
-    prince-213-nix-packages.url = "github:Prince213/nix-packages";
+    prince-213-nix-packages = {
+      url = "github:Prince213/nix-packages";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
   };
   # nixConfig = {
   #   extra-trusted-public-keys = "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=";
