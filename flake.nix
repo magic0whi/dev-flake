@@ -1,20 +1,17 @@
 {
   description = "My Nix flake managed develop environment";
   inputs = {
-    # Shared inputs. The names are resolved from meta-flake by `just up`/`just upp`
-    # (`nix flake update --inputs-from ...`), not by a pinned URL here.
-    nixpkgs.url = "nixpkgs";
-    flake-parts.url = "flake-parts";
-    treefmt-nix = {
-      url = "treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    meta-flake.url = # One of
+      "git+https://git.proteus.eu.org/proteus/meta-flake"
+    # "path:/home/proteus/Proteus/Projects/OSS/meta-flake"
+    ;
+    flake-parts.follows = "meta-flake/flake-parts";
     # devenv.url = "github:cachix/devenv/21d68a204558895af93ad82014f8fa83f9c9a51e";
     prince-213-nix-packages = {
       url = "github:Prince213/nix-packages";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
+        nixpkgs.follows = "meta-flake/nixpkgs";
+        treefmt-nix.follows = "meta-flake/treefmt-nix";
       };
     };
   };
@@ -25,6 +22,7 @@
   outputs =
     inputs@{
       flake-parts,
+      meta-flake,
       # devenv,
       ...
     }:
@@ -34,9 +32,9 @@
         "aarch64-darwin"
         "x86_64-linux"
       ];
-      imports = [
-        ./module-args.nix
-        ./treefmt.nix
+      imports = with meta-flake.flakeModules; [
+        pkgs
+        treefmt
       ];
       perSystem =
         {
