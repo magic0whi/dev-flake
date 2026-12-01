@@ -27,7 +27,7 @@
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      debug = true;
+      # debug = true;
       systems = [
         "aarch64-darwin"
         "x86_64-linux"
