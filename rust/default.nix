@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 (pkgs.mkShellNoCC.override
   {
     # Override stdenv to change compiler:
@@ -6,14 +6,16 @@
   }
   {
     name = "Rust";
-    nativeBuildInputs = with pkgs; [
-      pkg-config
-      webkitgtk_4_1
-      openssl # Required by openssl-sys
-      # wrapGAppsHook4
-      # cargo-tauri
-      # rustc
-    ];
+    nativeBuildInputs =
+      (with pkgs; [
+        pkg-config
+        openssl # Required by openssl-sys
+        # wrapGAppsHook4
+        # cargo-tauri
+        # rustc
+      ])
+      # Broken on darwin
+      ++ lib.optional (!pkgs.stdenv.isDarwin) pkgs.webkitgtk_4_1;
     buildInputs = with pkgs; [
       cargo
       rustc
