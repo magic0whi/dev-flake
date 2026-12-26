@@ -121,11 +121,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797122430,
-        "narHash": "sha256-6SnOtnVKUll/4x2lRMNwPZRDlQEC8UbOZcYHge8YrcI=",
+        "lastModified": 1797918586,
+        "narHash": "sha256-WFD3c67rIDyluqj8pUxucz04vbgArxeP+FOuv/m0GG0=",
         "ref": "refs/heads/main",
-        "rev": "bf11570b2a2a84e70d07244e4a4a4528057eb19b",
-        "revCount": 8,
+        "rev": "32c04cf445019558614c85a54aa9f2e467729de9",
+        "revCount": 9,
         "type": "git",
         "url": "https://git.proteus.eu.org/proteus/meta-flake"
       },
