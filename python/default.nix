@@ -90,8 +90,6 @@ pkgs.mkShellNoCC {
       nbdime
 
       marimo
-
-      deepl
     ]
     ++ extraPackages py_package.pkgs
     ++ [ pkgs.beancount-language-server ];
