@@ -85,6 +85,8 @@ pkgs.mkShellNoCC {
 
       fava
       fava-dashboards
+      beangulp
+      ofxtools
 
       jupyter
       nbdime
