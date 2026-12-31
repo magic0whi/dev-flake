@@ -1,9 +1,4 @@
-{
-  pkgs,
-  prince-213-nix-packages,
-  system,
-  ...
-}:
+{ pkgs, ... }:
 let
   my_texlive = pkgs.texlive.withPackages (
     ps: with ps; [
@@ -80,7 +75,6 @@ pkgs.mkShellNoCC {
     typst
     tinymist
     typstyle
-    prince-213-nix-packages.packages.${system}.kodama
   ];
   shellHook = ''
     # echo "node `node --version`"

@@ -6,24 +6,11 @@
     # "path:/home/proteus/Proteus/Projects/OSS/meta-flake"
     ;
     flake-parts.follows = "meta-flake/flake-parts";
-    # devenv.url = "github:cachix/devenv/21d68a204558895af93ad82014f8fa83f9c9a51e";
-    prince-213-nix-packages = {
-      url = "github:Prince213/nix-packages";
-      inputs = {
-        nixpkgs.follows = "meta-flake/nixpkgs";
-        treefmt-nix.follows = "meta-flake/treefmt-nix";
-      };
-    };
   };
-  # nixConfig = {
-  #   extra-trusted-public-keys = "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=";
-  #   extra-substituters = "https://devenv.cachix.org";
-  # };
   outputs =
     inputs@{
       flake-parts,
       meta-flake,
-      # devenv,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -118,33 +105,10 @@
                       })
                     ];
                 };
-                latex = callPackage ./latex {
-                  inherit system;
-                  inherit (inputs) prince-213-nix-packages;
-                };
+                latex = callPackage ./latex { };
                 node = callPackage ./node { };
                 python = callPackage ./python { };
                 rust = callPackage ./rust { };
-                # devenv = devenv.lib.mkShell {
-                #   inherit inputs pkgs;
-                #   modules = [
-                #     (
-                #       { pkgs, ... }:
-                #       {
-                #         packages = [ pkgs.hello ];
-                #         enterShell = ''
-                #           hello
-                #         '';
-                #         processes.run.exec = "hello";
-                #         files."tex-fmt.toml".toml = {
-                #           wraplen = 120;
-                #           wrapmin = 120;
-                #           # format-tables = true
-                #         };
-                #       }
-                #     )
-                #   ];
-                # };
               };
         };
     };
