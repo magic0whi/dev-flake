@@ -15,10 +15,7 @@
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       # debug = true;
-      systems = [
-        "aarch64-darwin"
-        "x86_64-linux"
-      ];
+      inherit (meta-flake.const) systems;
       imports = with meta-flake.flakeModules; [
         pkgs
         treefmt
