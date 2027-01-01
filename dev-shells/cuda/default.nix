@@ -15,38 +15,40 @@ let
     };
   };
 in
-{
-  cudaPkgs = cuda_pkgs; # Export for pythonCuda
-  shell = pkgs.mkShell {
-    # TIPS: to locate a missing lib, try
-    # `nix run github:nix-community/nix-index-database#nix-locate -- "libX11.so.6"`
-    nativeBuildInputs = with cuda_pkgs; [
-      # cudaPackages.cuda_cudart
-      # cudaPackages.cudnn
-      fmt.dev
-      # freeglut
-      # libGLU
-      # libGL
-      libX11
-      # ncurses
-      stdenv.cc.cc.lib
-      # zlib
-    ];
-    buildInputs = with cuda_pkgs; [
-      cudaPackages.cuda_nvcc
-      # cudatoolkit
-      # nvidiaPackage
-      # stdenv.cc
-      # binutils
-      # uv
-    ];
-    shellHook = ''
-      export LD_LIBRARY_PATH="${nvidiaPackage}/lib:${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.libx11}/lib:$LD_LIBRARY_PATH"
-      export CUDA_PATH=${pkgs.cudatoolkit}
-      export EXTRA_LDFLAGS="-L/lib -L${nvidiaPackage}/lib"
-      export EXTRA_CCFLAGS="-I/usr/include"
-      export CMAKE_PREFIX_PATH="${pkgs.fmt.dev}:$CMAKE_PREFIX_PATH"
-      export PKG_CONFIG_PATH="${pkgs.fmt.dev}/lib/pkgconfig:$PKG_CONFIG_PATH"
-    '';
-  };
+pkgs.mkShell {
+  # TIPS: to locate a missing lib, try
+  # `nix run github:nix-community/nix-index-database#nix-locate -- "libX11.so.6"`
+  nativeBuildInputs = with cuda_pkgs; [
+    # cudaPackages.cuda_cudart
+    # cudaPackages.cudnn
+    fmt.dev
+    # freeglut
+    # libGLU
+    # libGL
+    libX11
+    # ncurses
+    stdenv.cc.cc.lib
+    # zlib
+  ];
+  buildInputs = with cuda_pkgs; [
+    cudaPackages.cuda_nvcc
+    # cudatoolkit
+    # nvidiaPackage
+    # stdenv.cc
+    # binutils
+    # uv
+  ];
+  shellHook = ''
+    export LD_LIBRARY_PATH="${nvidiaPackage}/lib:${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.libx11}/lib:$LD_LIBRARY_PATH"
+    export CUDA_PATH=${pkgs.cudatoolkit}
+    export EXTRA_LDFLAGS="-L/lib -L${nvidiaPackage}/lib"
+    export EXTRA_CCFLAGS="-I/usr/include"
+    export CMAKE_PREFIX_PATH="${pkgs.fmt.dev}:$CMAKE_PREFIX_PATH"
+    export PKG_CONFIG_PATH="${pkgs.fmt.dev}/lib/pkgconfig:$PKG_CONFIG_PATH"
+  '';
+  passthru.cudaPkgs = cuda_pkgs; # For CUDA variants of other shells, e.g. ../cuda-python
+  meta.platforms = [
+    "x86_64-linux"
+    "aarch64-linux"
+  ];
 }

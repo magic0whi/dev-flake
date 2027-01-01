@@ -32,9 +32,6 @@
           system,
           ...
         }:
-        let
-          callPackage = pkgs.callPackage;
-        in
         {
           devShells =
             lib.mapAttrs
@@ -57,59 +54,36 @@
                   + prev.shellHook;
                 })
               )
-              {
-                default =
-                  let
-                    script =
-                      name: runtimeInputs: text:
-                      pkgs.writeShellApplication { inherit name runtimeInputs text; };
-                  in
-                  pkgs.mkShellNoCC {
-                    name = "Dev-default";
-                    buildInputs = [
-                      (script "build" [ ] (
-                        lib.concatLines (
-                          map (name: ''
-                            echo "Building ${name}"
-                            nix build ".#devShells.${system}.${name}"
-                          '') (builtins.filter (name: name != "default") (builtins.attrNames self'.devShells))
-                        )
-                      ))
-                      (script "check" [ ] ''
-                        nix flake check --no-build
-                      '')
-                      (script "format" [ ] ''
-                        git ls-files '*.nix' | xargs nix fmt
-                      '')
-                      (script "check-formatting" [ config.treefmt.programs.nixfmt.package ] ''
-                        git ls-files '*.nix' | xargs nixfmt --check
-                      '')
-                    ]
-                    ++ [ self'.formatter ];
-                  };
-                c = callPackage ./dev-shells/c-cpp { };
-                cpp = self'.devShells.c;
-                cuda = (callPackage ./dev-shells/cuda { }).shell;
-                cudaPython313 = pkgs.mkShellNoCC {
-                  inputsFrom =
+              (
+                import ./dev-shells { inherit pkgs lib; }
+                // {
+                  default =
                     let
-                      _cuda = callPackage ./dev-shells/cuda { };
+                      script =
+                        name: runtimeInputs: text:
+                        pkgs.writeShellApplication { inherit name runtimeInputs text; };
                     in
-                    [
-                      _cuda.shell
-                      (_cuda.cudaPkgs.callPackage ./dev-shells/python {
-                        pythonVersion = "3.13";
-                        extraPackages = _ps: [
-                          # ps.vllm
-                        ];
-                      })
-                    ];
-                };
-                latex = callPackage ./dev-shells/latex { };
-                node = callPackage ./dev-shells/node { };
-                python = callPackage ./dev-shells/python { };
-                rust = callPackage ./dev-shells/rust { };
-              };
+                    pkgs.mkShellNoCC {
+                      name = "Dev-default";
+                      buildInputs = [
+                        (script "build" [ ] (
+                          lib.concatLines (
+                            map (name: ''
+                              echo "Building ${name}"
+                              nix build ".#devShells.${system}.${name}"
+                            '') (builtins.filter (name: name != "default") (builtins.attrNames self'.devShells))
+                          )
+                        ))
+                        (script "check" [ ] "nix flake check --no-build")
+                        (script "format" [ ] "git ls-files '*.nix' | xargs nix fmt")
+                        (script "check-formatting" [ config.treefmt.programs.nixfmt.package ] ''
+                          git ls-files '*.nix' | xargs nixfmt --check
+                        '')
+                      ]
+                      ++ [ self'.formatter ];
+                    };
+                }
+              );
         };
     };
 }
