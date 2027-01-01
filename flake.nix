@@ -87,17 +87,17 @@
                     ]
                     ++ [ self'.formatter ];
                   };
-                c = callPackage ./c-cpp { };
+                c = callPackage ./dev-shells/c-cpp { };
                 cpp = self'.devShells.c;
-                cuda = (callPackage ./cuda { }).shell;
+                cuda = (callPackage ./dev-shells/cuda { }).shell;
                 cudaPython313 = pkgs.mkShellNoCC {
                   inputsFrom =
                     let
-                      _cuda = callPackage ./cuda { };
+                      _cuda = callPackage ./dev-shells/cuda { };
                     in
                     [
                       _cuda.shell
-                      (_cuda.cudaPkgs.callPackage ./python {
+                      (_cuda.cudaPkgs.callPackage ./dev-shells/python {
                         pythonVersion = "3.13";
                         extraPackages = _ps: [
                           # ps.vllm
@@ -105,10 +105,10 @@
                       })
                     ];
                 };
-                latex = callPackage ./latex { };
-                node = callPackage ./node { };
-                python = callPackage ./python { };
-                rust = callPackage ./rust { };
+                latex = callPackage ./dev-shells/latex { };
+                node = callPackage ./dev-shells/node { };
+                python = callPackage ./dev-shells/python { };
+                rust = callPackage ./dev-shells/rust { };
               };
         };
     };
